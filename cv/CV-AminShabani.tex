@@ -3,6 +3,8 @@
 % Typography mirrors the website: transitional serif for text, mono for
 % dates/venues/IDs, a single drafting-blue accent, hairline section rules.
 \documentclass[10pt,letterpaper]{article}
+\pdfinfoomitdate=1   % no CreationDate/ModDate in the PDF
+\pdftrailerid{}       % no date-derived trailer ID
 
 \usepackage[T1]{fontenc}
 \usepackage{libertinus}                       % Libertinus Serif (body + headings)
@@ -46,11 +48,8 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\meta{Amin Shabani \,·\, Curriculum Vitae \,·\, updated \monthyear}}
+\fancyfoot[L]{\meta{Amin Shabani \,·\, Curriculum Vitae}}
 \fancyfoot[R]{\meta{\thepage\,/\,\pageref{LastPage}}}
-\newcommand{\monthyear}{%
-  \ifcase\month\or January\or February\or March\or April\or May\or June\or
-  July\or August\or September\or October\or November\or December\fi\ \the\year}
 
 % ---------- helpers ----------
 \newcommand{\meta}[1]{{\ttfamily\footnotesize\color{faint}#1}}   % mono metadata
@@ -69,8 +68,8 @@
   \item #1, \href{#3}{\emph{#2}}. \venue{\textbf{#4} #5}.%
   \ifx\relax#6\relax\else\\ \soft{\small #6}\fi}
 
-\newlist{pubs}{enumerate}{1}
-\setlist[pubs]{label=\meta{[\arabic*]}, leftmargin=2.3em, itemsep=2.5pt, parsep=0pt, topsep=1pt}
+\newlist{pubs}{itemize}{1}
+\setlist[pubs]{label=\textcolor{accent}{\textbullet}, leftmargin=1.2em, itemsep=2.5pt, parsep=0pt, topsep=1pt}
 \setlist[itemize]{label=\textcolor{accent}{\textbullet}, leftmargin=1.2em, itemsep=1.5pt, parsep=0pt, topsep=1pt}
 
 \begin{document}
@@ -93,25 +92,25 @@
 \section{Experience}
 
 \entry{Senior Machine Learning Researcher}{\href{https://rbcborealis.com/}{RBC Borealis}, Vancouver}{Jul 2026 -- Present}
-\small Foundation models for personalized banking, tailoring products and experiences to each client, and machine learning for portfolio construction; models built to stay accurate, auditable, and privacy-compliant under the data-governance constraints of a regulated bank.
+\small Foundation models for personalized banking, which tailor products and experiences to each client, and machine learning for portfolio construction. The models have to stay accurate, auditable, and privacy-compliant under a regulated bank's data-governance rules.
 \begin{itemize}
-  \item \textbf{What on-policy distillation learns} (\href{https://arxiv.org/abs/2610.39020}{ESC}, arXiv 2026; \href{https://github.com/maybenotime/opd-esc}{code}). Entropy-shape agreement predicts the best LLM teacher.
+  \item \textbf{What on-policy distillation learns}, arXiv 2026 (\href{https://arxiv.org/abs/2610.39020}{paper}, \href{https://github.com/maybenotime/opd-esc}{code}).
 \end{itemize}\normalsize
 
 \entry{Machine Learning Researcher}{\href{https://rbcborealis.com/}{RBC Borealis}, Vancouver}{Apr 2024 -- Jun 2026}
 \small LLM systems for personalized banking, from prototype to production.
 \begin{itemize}
-  \item \textbf{Agentic table summarization} (\href{https://aclanthology.org/2026.findings-acl.453.pdf}{FACTS}, Findings of ACL 2026; \href{https://github.com/BorealisAI/FACTS}{code}). Recast query-focused summarization as offline template generation: an agentic workflow synthesizes guiding questions, SQL, and Jinja2 templates, each validated by an LLM-council ensemble. Only schemas reach the LLM and reusable templates keep runtime flat in table size. 97\% intent match, 94\% SQL accuracy; best or second-best on every metric across FeTaQA, QTSumm, QFMTS.
-  \item \textbf{Efficient context-aware reranking} (\href{https://arxiv.org/abs/2510.13329}{EBCAR}, ICLR 2026; \href{https://github.com/BorealisAI/EBCAR}{code}). A 126M-parameter reranker over pre-computed passage embeddings; document-ID and position encodings with hybrid full/document-masked attention capture cross-document evidence and coreference. Best average nDCG@10 (64.92) on ConTEB at 29.3 queries/s on one A100, an order of magnitude faster than LLM listwise rerankers.
-  \item \textbf{Hierarchical retrieval over long documents} (\href{https://patents.google.com/patent/US20260195323A1}{US patent application}, 2025). Passage embeddings aggregated into document embeddings, so a query locates the relevant documents first, then the passages within them.
+  \item \textbf{Agentic table summarization}, Findings of ACL 2026 (\href{https://aclanthology.org/2026.findings-acl.453.pdf}{paper}, \href{https://github.com/BorealisAI/FACTS}{code}).
+  \item \textbf{Efficient context-aware reranking}, ICLR 2026 (\href{https://arxiv.org/abs/2510.13329}{paper}, \href{https://github.com/BorealisAI/EBCAR}{code}).
+  \item \textbf{Hierarchical retrieval over long documents}, US patent application 2025 (\href{https://patents.google.com/patent/US20260195323A1}{patent}).
   \item \textbf{1st place}, Financial Agentic Retrieval Grand Challenge (\href{https://ai4f.org/2025-challenge}{FinAgentBench}), AI for Finance Symposium 2025.
 \end{itemize}\normalsize
 
 \entry{Research Scientist/Engineer Intern}{\href{https://research.adobe.com/}{Adobe Research}, San Jose (Remote)}{Jun 2023 -- Nov 2023}
-\small Developed \href{https://openaccess.thecvf.com/content/CVPR2024/html/Shabani_Visual_Layout_Composer_Image-Vector_Dual_Diffusion_Model_for_Design_Layout_CVPR_2024_paper.html}{Visual Layout Composer} (CVPR 2024): an image diffusion model and a vector diffusion model over element boxes denoise in lockstep through cross-domain attention, so element appearance informs geometry while the output stays a layered, editable design. State of the art on multiple layout benchmarks; filed as a US patent application.\normalsize
+\small Developed \href{https://openaccess.thecvf.com/content/CVPR2024/html/Shabani_Visual_Layout_Composer_Image-Vector_Dual_Diffusion_Model_for_Design_Layout_CVPR_2024_paper.html}{Visual Layout Composer} (CVPR 2024), image-vector dual diffusion for design layout generation; filed as a US patent application.\normalsize
 
 \entry{Machine Learning Research Intern}{\href{https://rbcborealis.com/}{Borealis AI} (now RBC Borealis), Vancouver}{Jan 2022 -- May 2022}
-\small Developed \href{https://openreview.net/forum?id=sCrnllCtjoE}{Scaleformer} (ICLR 2023), a model-agnostic multi-scale framework for time-series forecasting: coarse-to-fine refinement with shared weights, cross-scale normalization against distribution shift, and an adaptive loss against error accumulation. 5.5--38.5\% lower error on five transformer backbones at minimal overhead; filed as a US patent application.\normalsize
+\small Developed \href{https://openreview.net/forum?id=sCrnllCtjoE}{Scaleformer} (ICLR 2023), multi-scale transformers for time-series forecasting; filed as a US patent application.\normalsize
 
 % ================= education =================
 \section{Education}
@@ -127,19 +126,19 @@
 % ================= publications =================
 \section{Publications}
 \begin{pubs}
-\pub{Shiping Yang, Chuanqi Tang, Hossein Hajimirsadeghi, Layla El Asri, \me, Angel X. Chang}{Distilling the Shape of Uncertainty: What On-Policy Distillation Learns and How to Predict It}{https://arxiv.org/abs/2610.39020}{arXiv preprint}{2026}{}
-\pub{Ye Yuan, \me, Siqi Liu}{FACTS: Table Summarization via Offline Template Generation with Agentic Workflows}{https://aclanthology.org/2026.findings-acl.453.pdf}{Findings of ACL}{2026}{}
-\pub{Ye Yuan, \me, Siqi Liu}{Embedding-based Context-aware Reranker}{https://arxiv.org/abs/2510.13329}{ICLR}{2026}{}
-\pub{Ye Yuan, \me, Siqi Liu}{Fast, Accurate, and Privacy-Compliant Table Summarization via Offline Template Generation}{https://openreview.net/pdf?id=wfhumSU3lw}{NeurIPS Workshop on Generative AI in Finance}{2025}{}
-\pub{\me, Zhaowen Wang, Difan Liu, Nanxuan Zhao, Jimei Yang, Yasutaka Furukawa}{Visual Layout Composer: Image-Vector Dual Diffusion Model for Design Layout Generation}{https://openaccess.thecvf.com/content/CVPR2024/papers/Shabani_Visual_Layout_Composer_Image-Vector_Dual_Diffusion_Model_for_Design_Layout_CVPR_2024_paper.pdf}{CVPR}{2024}{}
+\pub{Shiping Yang, Chuanqi Tang, Hossein Hajimirsadeghi, Layla El Asri, \me, Angel X. Chang}{Distilling the Shape of Uncertainty: What On-Policy Distillation Learns and How to Predict It}{https://arxiv.org/abs/2610.39020}{arXiv preprint}{2026}{On-policy distillation teaches a student where to branch, not only how; pre-distillation entropy-shape correlation picks the best teacher.}
+\pub{Ye Yuan, \me, Siqi Liu}{FACTS: Table Summarization via Offline Template Generation with Agentic Workflows}{https://aclanthology.org/2026.findings-acl.453.pdf}{Findings of ACL}{2026}{Agentic workflow writes reusable SQL + Jinja2 templates from the schema alone; no table data reaches the LLM.}
+\pub{Ye Yuan, \me, Siqi Liu}{Embedding-based Context-aware Reranker}{https://arxiv.org/abs/2510.13329}{ICLR}{2026}{Reranks pre-computed passage embeddings with cross-document attention; best ConTEB nDCG@10, 10$\times$ faster than LLM rerankers.}
+\pub{Ye Yuan, \me, Siqi Liu}{Fast, Accurate, and Privacy-Compliant Table Summarization via Offline Template Generation}{https://openreview.net/pdf?id=wfhumSU3lw}{NeurIPS Workshop on Generative AI in Finance}{2025}{Generates reusable summary templates offline, so queries are answered quickly and the LLM never sees private table data.}
+\pub{\me, Zhaowen Wang, Difan Liu, Nanxuan Zhao, Jimei Yang, Yasutaka Furukawa}{Visual Layout Composer: Image-Vector Dual Diffusion Model for Design Layout Generation}{https://openaccess.thecvf.com/content/CVPR2024/papers/Shabani_Visual_Layout_Composer_Image-Vector_Dual_Diffusion_Model_for_Design_Layout_CVPR_2024_paper.pdf}{CVPR}{2024}{Image and vector diffusion models denoise in lockstep, so element appearance informs geometry in an editable layout.}
 \pub{Sepidehsadat Hosseini, \me, Saghar Irandoust, Yasutaka Furukawa}{PuzzleFusion: Unleashing the Power of Diffusion Models for Spatial Puzzle Solving}{https://arxiv.org/abs/2211.13785}{NeurIPS}{2023 (Spotlight)}{Jigsaw and room-arrangement solving as diffusion over SE(2) piece transforms; new Voronoi-jigsaw and MagicPlan benchmarks.}
 \pub{\me, Sepidehsadat Hosseini, Yasutaka Furukawa}{HouseDiffusion: Vector Floorplan Generation via a Diffusion Model with Discrete and Continuous Denoising}{https://shabani.me/housediffusion/}{CVPR}{2023}{Discrete/continuous denoising over polygonal loops with graph-conditioned attention; exact parallelism, orthogonality, corner-sharing.}
-\pub{\me, Amir Abdi, Lili Meng, Tristan Sylvain}{Scaleformer: Iterative Multi-scale Refining Transformers for Time Series Forecasting}{https://arxiv.org/abs/2206.04038}{ICLR}{2023}{}
-\pub{Weilian Song, Mahsa Maleki Abyaneh, \me, Yasutaka Furukawa}{Vectorizing Building Blueprints}{https://openaccess.thecvf.com/content/ACCV2022/papers/Song_Vectorizing_Building_Blueprints_ACCV_2022_paper.pdf}{ACCV}{2022}{}
+\pub{\me, Amir Abdi, Lili Meng, Tristan Sylvain}{Scaleformer: Iterative Multi-scale Refining Transformers for Time Series Forecasting}{https://arxiv.org/abs/2206.04038}{ICLR}{2023}{Coarse-to-fine multi-scale refinement with shared weights; 5.5--38.5\% lower error across five transformer backbones.}
+\pub{Weilian Song, Mahsa Maleki Abyaneh, \me, Yasutaka Furukawa}{Vectorizing Building Blueprints}{https://openaccess.thecvf.com/content/ACCV2022/papers/Song_Vectorizing_Building_Blueprints_ACCV_2022_paper.pdf}{ACCV}{2022}{Segments blueprints, restores missing small components with a refinement GAN, then simplifies; new 200-blueprint dataset.}
 \pub{\me, Weilian Song, Makoto Odamaki, Hirochika Fujiki, Yasutaka Furukawa}{Extreme Structure from Motion for Indoor Panoramas without Visual Overlaps}{https://shabani.me/publications/extreme_sfm/}{ICCV}{2021}{Poses for non-overlapping indoor panoramas via a learned realism score over top-down layouts; sub-meter error on 47\% of 286 houses.}
+\pub{M. Abdolmaleki, S. Gh. Ilchi, E. S. Mahmoodian, \me\ (alphabetical)}{On Decomposing Complete Tripartite Graphs into 5-Cycles}{https://arxiv.org/abs/1907.06187}{arXiv preprint}{2019}{Proves a previously open case of the Mahmoodian--Mirzakhani conjecture, with all partite sizes multiples of 5.}
+\pub{M. Abdolmaleki, J. P. Hutchinson, S. Gh. Ilchi, E. S. Mahmoodian, N. Matsumoto, \me\ (alphabetical)}{On Uniquely k-List Colorable Planar Graphs, Graphs on Surfaces, and Regular Graphs}{https://link.springer.com/article/10.1007/s00373-018-1879-7}{Graphs and Combinatorics}{2018}{Bounds property M(k) for graphs on surfaces, with new results for planar and regular graphs.}
 \pub{\me, Laleh Samadfam, Mohammad Amin Sadeghi}{Local Visual Microphones: Improved Sound Extraction from Silent Video}{https://arxiv.org/abs/1801.09436}{BMVC}{2017 (Spotlight)}{Aggregates local vibration phases for higher audio quality and sound direction; real-time, 2--3 orders of magnitude faster.}
-\pub{M. Abdolmaleki, S. Gh. Ilchi, E. S. Mahmoodian, \me\ (alphabetical)}{On Decomposing Complete Tripartite Graphs into 5-Cycles}{https://arxiv.org/abs/1907.06187}{arXiv preprint}{2019}{}
-\pub{M. Abdolmaleki, J. P. Hutchinson, S. Gh. Ilchi, E. S. Mahmoodian, N. Matsumoto, \me\ (alphabetical)}{On Uniquely k-List Colorable Planar Graphs, Graphs on Surfaces, and Regular Graphs}{https://link.springer.com/article/10.1007/s00373-018-1879-7}{Graphs and Combinatorics}{2018}{}
 \end{pubs}
 
 % ================= patents =================
@@ -153,7 +152,7 @@
 % ================= talks & service =================
 \section{Talks \& Service}
 \begin{itemize}
-  \item \textbf{Talks \& panels:} Panelist, \href{https://groundlm.github.io/grouplm_emnlp2026/}{GroundLM} (EMNLP 2026 workshop), Budapest, Oct 2026 \,·\, Upper Bound 2026 (Amii), Edmonton, May 2026 \,·\, Samsung AI Center, Toronto — diffusion models for layout generation, Jan 2024 \,·\, IPM (Institute for Research in Fundamental Sciences), Tehran — \href{https://arxiv.org/abs/1907.06187}{decomposing complete tripartite graphs into 5-cycles}, 2017.
+  \item \textbf{Talks \& panels:} Panelist, \href{https://groundlm.github.io/grouplm_emnlp2026/}{GroundLM} (EMNLP 2026 workshop), Budapest, Oct 2026 \,·\, \href{https://www.upperbound.ai/}{Upper Bound 2026} (Amii), Edmonton, May 2026 \,·\, Samsung AI Center, Toronto, on diffusion models for layout generation, Jan 2024 \,·\, IPM (Institute for Research in Fundamental Sciences), Tehran, on \href{https://arxiv.org/abs/1907.06187}{decomposing complete tripartite graphs into 5-cycles}, 2017.
   \item \textbf{Reviewer:} CVPR 2026, ECCV 2024, NeurIPS 2023, SIGGRAPH 2023, ICCV 2023, CVPR 2023, ACCV 2022, ICCV 2021.
 \end{itemize}
 
@@ -162,7 +161,6 @@
 \begin{itemize}
   \item 1st place, Financial Agentic Retrieval Grand Challenge (FinAgentBench), AI for Finance Symposium\dates{2025}
   \item One RBC Team Award, RBC\dates{2025}
-  \item Spotlight presentations, NeurIPS and BMVC\dates{2023, 2017}
   \item Helmut \& Hugo Eppich Family Graduate Scholarship, SFU\dates{2021, 2023}
   \item SFU Computing Science Graduate Fellowship\dates{2020 -- 2022}
   \item Graduate Scholarship for Excellent Foreign Students, Seoul National University\dates{2017 -- 2019}
@@ -172,8 +170,8 @@
 % ================= teaching =================
 \section{Teaching}
 \begin{itemize}
-  \item \textbf{Simon Fraser University} — TA for ten courses (2020--2023): Computer Vision ($\times$2), Data Structures ($\times$2), Introduction to Programming ($\times$2), Software Development Methods, Networks, Computing Systems, Communication Strategies.
-  \item \textbf{Sharif University of Technology} — TA for Image Processing, Data Structures, Discrete Mathematics, Computer Programming (2013--2016). \textbf{NODET high schools} — Informatics Olympiad and C++ courses (2011--2017).
+  \item \textbf{Simon Fraser University}, 2020--2023: TA for Computer Vision ($\times$2), Data Structures ($\times$2), Introduction to Programming ($\times$2), Software Development Methods, Networks, Computing Systems, and Communication Strategies.
+  \item \textbf{Sharif University of Technology}, 2013--2016: TA for Image Processing, Data Structures, Discrete Mathematics, and Computer Programming. \textbf{NODET high schools}, 2011--2017: taught Informatics Olympiad and C++ courses.
 \end{itemize}
 
 \end{document}
