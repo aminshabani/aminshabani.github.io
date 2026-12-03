@@ -459,6 +459,16 @@ main:focus {
     border-color: var(--accent-deep);
 }
 
+.hero-interests-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+}
+
 .hero-interests {
     display: flex;
     flex-wrap: wrap;
@@ -720,7 +730,7 @@ a.chip:hover {
 .pub-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 2px;
     border-bottom: 1px solid var(--line);
     margin-bottom: 22px;
 }
@@ -728,7 +738,7 @@ a.chip:hover {
 .pub-tab {
     font-family: var(--font-mono);
     font-size: 0.82rem;
-    padding: 10px 14px;
+    padding: 10px 11px;
     background: none;
     border: none;
     border-bottom: 2px solid transparent;
