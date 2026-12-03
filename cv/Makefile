@@ -10,6 +10,12 @@ $(PDF): $(TEX)
 	pdflatex -interaction=nonstopmode $(TEX)
 	cp $(PDF) ../$(PDF)
 
+.PHONY: detailed
+# Detailed CV with detailed role descriptions. Stays in cv/ (gitignored), never published.
+detailed: CV-AminShabani-detailed.tex experience-detailed.tex $(TEX)
+	pdflatex -interaction=nonstopmode CV-AminShabani-detailed.tex
+	pdflatex -interaction=nonstopmode CV-AminShabani-detailed.tex
+
 .PHONY: clean
 clean:
 	rm -f *.aux *.log *.out *.fls *.fdb_latexmk *.synctex.gz

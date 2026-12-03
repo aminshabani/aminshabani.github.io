@@ -12,3 +12,7 @@ cv/*.synctex.gz
 
 # Built CV; the published copy is /CV-AminShabani.pdf at the repo root (make copies it there)
 cv/*.pdf
+
+# Detailed CV (detailed role descriptions); keep out of the public repo
+cv/CV-AminShabani-detailed.tex
+cv/experience-detailed.tex

@@ -30,7 +30,7 @@
   colorlinks=true, urlcolor=accent, linkcolor=accent, citecolor=accent,
   pdftitle={Amin Shabani — CV}, pdfauthor={Amin Shabani},
   pdfsubject={Curriculum Vitae},
-  pdfkeywords={machine learning, diffusion models, generative models, LLM, time series forecasting, computer vision}
+  pdfkeywords={machine learning, structured data, generative models, diffusion models, layout generation, time series forecasting, tables, documents, LLM}
 }
 \color{ink}
 \setlength{\parindent}{0pt}
@@ -41,7 +41,7 @@
 % ---------- sections: small caps in accent over a hairline ----------
 \titleformat{\section}
   {\color{accent}\scshape\large\bfseries}{}{0em}{}
-  [{\vspace{-3pt}\color{line}\titlerule[0.5pt]}]
+  [{\vspace{1pt}\color{line}\titlerule[0.5pt]}]
 \titlespacing*{\section}{0pt}{9pt}{5pt}
 
 % ---------- footer ----------
@@ -85,14 +85,18 @@
   \faGraduationCap\ \href{https://scholar.google.com/citations?user=NC5J2SkAAAAJ}{Google Scholar}\quad
   \faGithub\ \href{https://github.com/aminshabani}{aminshabani}\quad
   \faLinkedin\ \href{https://www.linkedin.com/in/aminshabani}{aminshabani}}
-\vspace{6pt}
-{\color{line}\hrule height 0.5pt}
+\par\vspace{3pt}
+\meta{\faTags\ {\color{inksoft}Generative Models \,·\, Structured Data \,·\, Knowledge Distillation \,·\, Large Language Models \,·\, Time Series Forecasting}}\par
+\vspace{4pt}
 
 % ================= experience =================
 \section{Experience}
 
+\ifdefined\detailedcv
+\input{experience-detailed}
+\else
 \entry{Senior Machine Learning Researcher}{\href{https://rbcborealis.com/}{RBC Borealis}, Vancouver}{Jul 2026 -- Present}
-\small Foundation models for personalized banking, which tailor products and experiences to each client, and machine learning for portfolio construction. The models have to stay accurate, auditable, and privacy-compliant under a regulated bank's data-governance rules.
+\small Machine learning for personalized banking and portfolio construction, under a regulated bank's privacy and data-governance rules.
 \begin{itemize}
   \item \textbf{What on-policy distillation learns}, arXiv 2026 (\href{https://arxiv.org/abs/2610.39020}{paper}, \href{https://github.com/maybenotime/opd-esc}{code}).
 \end{itemize}\normalsize
@@ -105,6 +109,7 @@
   \item \textbf{Hierarchical retrieval over long documents}, US patent application 2025 (\href{https://patents.google.com/patent/US20260195323A1}{patent}).
   \item \textbf{1st place}, Financial Agentic Retrieval Grand Challenge (\href{https://ai4f.org/2025-challenge}{FinAgentBench}), AI for Finance Symposium 2025.
 \end{itemize}\normalsize
+\fi
 
 \entry{Research Scientist/Engineer Intern}{\href{https://research.adobe.com/}{Adobe Research}, San Jose (Remote)}{Jun 2023 -- Nov 2023}
 \small Developed \href{https://openaccess.thecvf.com/content/CVPR2024/html/Shabani_Visual_Layout_Composer_Image-Vector_Dual_Diffusion_Model_for_Design_Layout_CVPR_2024_paper.html}{Visual Layout Composer} (CVPR 2024), image-vector dual diffusion for design layout generation; filed as a US patent application.\normalsize
