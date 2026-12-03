@@ -24,7 +24,7 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Amin Shabani is a Senior Machine Learning Researcher at RBC Borealis working on foundation models for personalized banking and diffusion models for structured geometry (HouseDiffusion, PuzzleFusion). Ph.D. from Simon Fraser University.">
+        content="Amin Shabani is a Senior Machine Learning Researcher at RBC Borealis working on foundation models for personalized banking and deep learning for structured data (layouts, time series, tables, and documents), with a focus on generative models. Ph.D. from Simon Fraser University.">
     <meta name="keywords"
         content="Amin Shabani, Machine Learning, Research, Computer Vision, Generative Models, Diffusion Models, Time Series Forecasting, RBC Borealis, SFU, Seoul National University, Sharif University">
     <meta name="author" content="Amin Shabani">
@@ -70,9 +70,11 @@
             }
         ],
         "knowsAbout": [
-            "Diffusion models",
+            "Deep learning for structured data",
             "Generative models",
-            "Structured and vector generation",
+            "Diffusion models",
+            "Layout generation",
+            "Table and document understanding",
             "Large language models",
             "Retrieval-augmented generation",
             "Time series forecasting",
@@ -84,7 +86,7 @@
             "https://x.com/amin_shabani",
             "https://scholar.google.com/citations?user=NC5J2SkAAAAJ&hl=en"
         ],
-        "description": "Senior Machine Learning Researcher at RBC Borealis working on foundation models for personalized banking and diffusion models for structured geometry."
+        "description": "Senior Machine Learning Researcher at RBC Borealis working on foundation models for personalized banking and generative models for structured data (layouts, time series, tables, and documents)."
     }
     </script>
     <script type="application/ld+json">
@@ -538,7 +540,7 @@
     <meta property="og:url" content="https://shabani.me/">
     <meta property="og:title" content="Amin Shabani — Senior Machine Learning Researcher">
     <meta property="og:description"
-        content="Foundation models for personalized banking and diffusion models for structured geometry. Senior ML Researcher at RBC Borealis; Ph.D. SFU.">
+        content="Foundation models for personalized banking and generative models for structured data (layouts, time series, tables, and documents). Senior ML Researcher at RBC Borealis; Ph.D. SFU.">
     <meta property="og:image" content="https://shabani.me/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -552,7 +554,7 @@
     <meta name="twitter:creator" content="@amin_shabani">
     <meta name="twitter:title" content="Amin Shabani — Senior Machine Learning Researcher">
     <meta name="twitter:description"
-        content="Foundation models for personalized banking and diffusion models for structured geometry.">
+        content="Foundation models for personalized banking and generative models for structured data (layouts, time series, tables, and documents).">
     <meta name="twitter:image" content="https://shabani.me/images/og-card.png">
     <meta name="twitter:image:alt" content="Amin Shabani — Senior Machine Learning Researcher, shabani.me">
 
@@ -633,11 +635,13 @@
                         <a class="btn" href="https://scholar.google.com/citations?user=NC5J2SkAAAAJ&hl=en"
                             target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
                     </div>
-                    <div class="hero-interests">
-                        <span class="chip">Generative Models</span>
-                        <span class="chip">Large Language Models</span>
-                        <span class="chip">Computer Vision</span>
-                        <span class="chip">Time Series Forecasting</span>
+                    <p class="hero-interests-label">Research interests</p>
+                    <div class="hero-interests" aria-label="Research interests">
+                        <a class="chip" href="#publications" data-pub-filter="gen">Generative Models</a>
+                        <a class="chip" href="#publications" data-pub-filter="structured">Structured Data</a>
+                        <a class="chip" href="#publications" data-pub-filter="kd">Knowledge Distillation</a>
+                        <a class="chip" href="#publications" data-pub-filter="llm">Large Language Models</a>
+                        <a class="chip" href="#publications" data-pub-filter="ts">Time Series Forecasting</a>
                     </div>
                 </div>
                 <div class="hero-portrait">
@@ -934,16 +938,17 @@
                 </div>
                 <div class="pub-tabs" role="tablist" aria-label="Publication topics">
                     <button class="pub-tab active" role="tab" type="button" aria-selected="true" aria-controls="pubs-list" tabindex="0" data-filter="all">All</button>
-                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="llm">LLMs &amp; Retrieval</button>
-                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="gen">Generative Layout</button>
-                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="vision">Computer Vision</button>
-                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="learning">Time Series &amp; Distillation</button>
-                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="theory">Graph Theory</button>
+                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="gen">Generative Models</button>
+                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="structured">Structured Data</button>
+                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="kd">Knowledge Distillation</button>
+                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="llm">Large Language Models</button>
+                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="ts">Time Series Forecasting</button>
+                    <button class="pub-tab" role="tab" type="button" aria-selected="false" aria-controls="pubs-list" tabindex="-1" data-filter="other">Other</button>
                 </div>
                 <div class="pubs" id="pubs-list" role="tabpanel" aria-label="Publications">
 
                     <!-- arXiv 2026: OPD / ESC -->
-                    <article class="pub" id="pub-opd-esc" data-topic="llm">
+                    <article class="pub" id="pub-opd-esc" data-topic="kd llm">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/opd_esc.webp" alt="Entropy shape of teacher and student along a rollout (where to branch) and top token candidates at a mismatch (how to branch)" class="pub-thumb">
                         </button>
@@ -987,7 +992,7 @@
                     </article>
 
                     <!-- ACL Findings 2026: FACTS -->
-                    <article class="pub" id="pub-facts" data-topic="llm">
+                    <article class="pub" id="pub-facts" data-topic="llm structured">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/facts_acl.webp" alt="FACTS table summarization pipeline overview" class="pub-thumb">
                         </button>
@@ -1078,7 +1083,7 @@
                     </article>
 
                     <!-- NeurIPS Workshop 2025 -->
-                    <article class="pub" id="pub-facts-w" data-topic="llm">
+                    <article class="pub" id="pub-facts-w" data-topic="llm structured">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/facts.webp" alt="Fast, Accurate, and Privacy-Compliant Table Summarization" class="pub-thumb">
                         </button>
@@ -1102,7 +1107,7 @@
                     </article>
 
                     <!-- CVPR 2024 -->
-                    <article class="pub" id="pub-vlc" data-topic="gen">
+                    <article class="pub" id="pub-vlc" data-topic="gen structured">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/vlc.webp" alt="Visual Layout Composer dual diffusion model overview" class="pub-thumb">
                         </button>
@@ -1142,7 +1147,7 @@
                     </article>
 
                     <!-- NeurIPS 2023 -->
-                    <article class="pub" id="pub-puzzlefusion" data-topic="gen">
+                    <article class="pub" id="pub-puzzlefusion" data-topic="gen structured">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/jigsawplan.webp" alt="PuzzleFusion jigsaw puzzle solving with diffusion models" class="pub-thumb">
                         </button>
@@ -1187,7 +1192,7 @@
                     </article>
 
                     <!-- CVPR 2023 -->
-                    <article class="pub" id="pub-housediffusion" data-topic="gen">
+                    <article class="pub" id="pub-housediffusion" data-topic="gen structured">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/housediffusion.webp" alt="HouseDiffusion vector floorplan generation examples" class="pub-thumb">
                         </button>
@@ -1232,7 +1237,7 @@
                     </article>
 
                     <!-- ICLR 2023 -->
-                    <article class="pub" id="pub-scaleformer" data-topic="learning">
+                    <article class="pub" id="pub-scaleformer" data-topic="ts structured">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/scaleformer.webp" alt="Scaleformer iterative multi-scale architecture" class="pub-thumb">
                         </button>
@@ -1276,7 +1281,7 @@
                     </article>
 
                     <!-- ACCV 2022 -->
-                    <article class="pub" id="pub-blueprints" data-topic="vision">
+                    <article class="pub" id="pub-blueprints" data-topic="structured">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/vectorizing_building.webp" alt="Vectorizing Building Blueprints method results" class="pub-thumb">
                         </button>
@@ -1317,7 +1322,7 @@
                     </article>
 
                     <!-- ICCV 2021 -->
-                    <article class="pub" id="pub-extreme-sfm" data-topic="vision">
+                    <article class="pub" id="pub-extreme-sfm" data-topic="other">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/extreme_sfm.webp" alt="Extreme SfM indoor panorama 3D reconstruction" class="pub-thumb">
                         </button>
@@ -1355,7 +1360,7 @@
                     </article>
 
                     <!-- BMVC 2017 -->
-                    <article class="pub" id="pub-lvm" data-topic="vision">
+                    <article class="pub" id="pub-lvm" data-topic="other">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/lvm.webp" alt="Local Visual Microphones sound extraction from video" class="pub-thumb">
                         </button>
@@ -1391,7 +1396,7 @@
                     </article>
 
                     <!-- M.Sc. Thesis 2019 -->
-                    <article class="pub" id="pub-lpkd" data-topic="learning">
+                    <article class="pub" id="pub-lpkd" data-topic="kd">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/lpkd.webp" alt="Layer-wise Progressive Knowledge Distillation diagram" class="pub-thumb">
                         </button>
@@ -1412,7 +1417,7 @@
                     </article>
 
                     <!-- arXiv preprint -->
-                    <article class="pub" id="pub-5cycles" data-topic="theory">
+                    <article class="pub" id="pub-5cycles" data-topic="other">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/5cycle.webp" alt="Complete tripartite graph 5-cycle decomposition illustration" class="pub-thumb">
                         </button>
@@ -1445,7 +1450,7 @@
                     </article>
 
                     <!-- Graphs and Combinatorics, 2018 -->
-                    <article class="pub" id="pub-uklc" data-topic="theory">
+                    <article class="pub" id="pub-uklc" data-topic="other">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
                             <img loading="lazy" decoding="async" src="images/uklc.webp" alt="Uniquely k-list colorable graph examples" class="pub-thumb">
                         </button>

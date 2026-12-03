@@ -75,7 +75,7 @@ document.addEventListener('keydown', (e) => {
             t.setAttribute('aria-selected', String(active));
             t.tabIndex = active ? 0 : -1;
         });
-        pubs.forEach(p => { p.hidden = filter !== 'all' && p.dataset.topic !== filter; });
+        pubs.forEach(p => { p.hidden = filter !== 'all' && !p.dataset.topic.split(' ').includes(filter); });
         list.setAttribute('aria-label', 'Publications: ' + tab.textContent);
         list.classList.remove('is-filtering');
         void list.offsetWidth; // restart the entry animation
@@ -91,6 +91,14 @@ document.addEventListener('keydown', (e) => {
             const next = tabs[(keys[e.key] + tabs.length) % tabs.length];
             select(next);
             next.focus();
+        });
+    });
+
+    // Research-interest chips in the hero open the matching publication tab.
+    document.querySelectorAll('[data-pub-filter]').forEach(chip => {
+        chip.addEventListener('click', () => {
+            const tab = tabs.find(t => t.dataset.filter === chip.dataset.pubFilter);
+            if (tab) select(tab);
         });
     });
 
