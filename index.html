@@ -681,7 +681,8 @@
                         </div>
                         <div class="news-row">
                             <span class="news-date">May 2026</span>
-                            <p>Gave a talk at <a href="https://www.upperbound.ai/" target="_blank"
+                            <p>Gave a talk, "Structured Information Retrieval and Summarization in the Era of
+                                LLM", at <a href="https://www.upperbound.ai/" target="_blank"
                                     rel="noopener noreferrer">Upper Bound 2026</a>, Amii's annual AI conference in
                                 Edmonton.</p>
                         </div>
@@ -838,7 +839,7 @@
                     <article class="tl-item">
                         <div class="tl-card">
                             <div class="tl-top">
-                                <h3>Research Scientist/Engineer Intern</h3>
+                                <h3>Research Scientist Intern</h3>
                                 <span class="tl-date">Jun 2023 — Nov 2023</span>
                             </div>
                             <p class="tl-org"><a href="https://research.adobe.com/" target="_blank"
@@ -1116,10 +1117,9 @@
                                 Generation</h3>
                             <p class="pub-authors"><strong>Amin Shabani</strong>, Zhaowen Wang, Difan Liu, Nanxuan
                                 Zhao, Jimei Yang, Yasutaka Furukawa</p>
-                            <p class="pub-tldr">Presents a dual diffusion model that jointly generates raster image
-                                content and corresponding vector layout for graphic design templates, enabling
-                                coherent, high-quality, and editable design generation from user-provided
-                                conditions.</p>
+                            <p class="pub-tldr">An image diffusion model and a vector diffusion model over element boxes denoise in
+                                lockstep, so element appearance informs geometry while the output stays a layered, editable
+                                design. State of the art on several layout benchmarks.</p>
                             <div class="pub-links">
                                 <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Shabani_Visual_Layout_Composer_Image-Vector_Dual_Diffusion_Model_for_Design_Layout_CVPR_2024_paper.pdf"
                                     target="_blank" rel="noopener noreferrer">PDF</a>
@@ -1201,10 +1201,10 @@
                                 Continuous Denoising</h3>
                             <p class="pub-authors"><strong>Amin Shabani</strong>, Sepidehsadat Hosseini,
                                 Yasutaka Furukawa</p>
-                            <p class="pub-tldr">Generates structured vector floorplans using a diffusion model that
-                                simultaneously denoises discrete room types and continuous polygon coordinates,
-                                producing diverse and realistic architectural layouts from user-specified room
-                                programs.</p>
+                            <p class="pub-tldr">Generates vector floorplans from a room-adjacency graph by denoising room and door
+                                corner coordinates: a continuous objective inverts the noise, and a discrete one snaps corners
+                                into exact parallelism, orthogonality, and corner-sharing. Handles non-Manhattan layouts and
+                                beats prior work on every RPLAN metric.</p>
                             <div class="pub-links">
                                 <a href="https://arxiv.org/pdf/2211.13287.pdf" target="_blank"
                                     rel="noopener noreferrer">PDF</a>
@@ -1246,10 +1246,9 @@
                                 Forecasting</h3>
                             <p class="pub-authors"><strong>Amin Shabani</strong>, Amir Abdi, Lili Meng, Tristan
                                 Sylvain</p>
-                            <p class="pub-tldr">Proposes an iterative multi-scale refining framework that applies
-                                Transformer-based forecasters at multiple temporal resolutions, progressively
-                                sharpening predictions from coarse to fine scales for improved time series
-                                forecasting accuracy.</p>
+                            <p class="pub-tldr">A model-agnostic multi-scale framework: forecasts are refined from coarse to fine
+                                scales with shared weights and cross-scale normalization, lowering error by 5.5–38.5% across
+                                five transformer backbones at minimal overhead.</p>
                             <div class="pub-links">
                                 <a href="https://arxiv.org/pdf/2206.04038v3.pdf" target="_blank"
                                     rel="noopener noreferrer">PDF</a>
@@ -1356,42 +1355,6 @@
                         </div>
                     </article>
 
-                    <!-- BMVC 2017 -->
-                    <article class="pub" id="pub-lvm" data-topic="other">
-                        <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
-                            <img loading="lazy" decoding="async" src="images/lvm.webp" alt="Local Visual Microphones sound extraction from video" class="pub-thumb">
-                        </button>
-                        <div class="pub-body">
-                            <div class="pub-top">
-                                <span class="badge">BMVC 2017</span>
-                            </div>
-                            <h3>Local Visual Microphones: Improved Sound Extraction from Silent Video</h3>
-                            <p class="pub-authors"><strong>Amin Shabani</strong>, Laleh Samadfam, Mohammad Amin Sadeghi</p>
-                            <p class="pub-tldr">Recovers sound from silent video by aggregating local vibration patterns across the image,
-                                improving audio quality, estimating sound direction from inter-location delays, and running two to
-                                three orders of magnitude faster than prior work.
-                            </p>
-                            <div class="pub-links">
-                                <a href="https://arxiv.org/pdf/1801.09436.pdf" target="_blank"
-                                    rel="noopener noreferrer">PDF</a>
-                                <a href="https://www.youtube.com/watch?v=ZX0NSlHDWV4" target="_blank"
-                                    rel="noopener noreferrer">Video</a>
-                            </div>
-                            <details class="pub-abstract">
-                                <summary>Abstract</summary>
-                                <p>Sound waves cause small vibrations in nearby objects. A few techniques exist in
-                                    the literature that can extract sound from video. In this paper we study local
-                                    vibration patterns at different image locations. We show that different
-                                    locations in the image vibrate differently. We carefully aggregate local
-                                    vibrations and produce a sound quality that improves state-of-the-art. We show
-                                    that local vibrations could have a time delay because sound waves take time to
-                                    travel through the air. We use this phenomenon to estimate sound direction. We
-                                    also present a novel algorithm that speeds up sound extraction by two to three
-                                    orders of magnitude and reaches real-time performance in a 20KHz video.</p>
-                            </details>
-                        </div>
-                    </article>
-
                     <!-- M.Sc. Thesis 2019 -->
                     <article class="pub" id="pub-lpkd" data-topic="kd">
                         <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
@@ -1403,11 +1366,10 @@
                             </div>
                             <h3>Layer-wise Progressive Knowledge Distillation</h3>
                             <p class="pub-authors"><strong>Amin Shabani</strong></p>
-                            <p class="pub-tldr">Introduces a layer-wise progressive knowledge distillation strategy
-                                that transfers knowledge from a teacher to a student network one layer at a time,
-                                improving the efficiency and effectiveness of model compression.</p>
+                            <p class="pub-tldr">Distils a teacher network into a smaller student progressively, one layer at a time,
+                                rather than all at once.</p>
                             <div class="pub-links">
-                                <a href="http://s-space.snu.ac.kr/bitstream/10371/161065/1/000000157560.pdf"
+                                <a href="https://s-space.snu.ac.kr/bitstream/10371/161065/1/000000157560.pdf"
                                     target="_blank" rel="noopener noreferrer">PDF</a>
                             </div>
                         </div>
@@ -1478,6 +1440,42 @@
                                     bounds on M(k) for graphs embedded on surfaces, and obtain new results on
                                     planar graphs. We begin a general study of bounds on M(k) for regular graphs,
                                     as well as for graphs with varying list sizes.</p>
+                            </details>
+                        </div>
+                    </article>
+
+                    <!-- BMVC 2017 -->
+                    <article class="pub" id="pub-lvm" data-topic="other">
+                        <button type="button" class="pub-thumb-btn" aria-label="Enlarge figure">
+                            <img loading="lazy" decoding="async" src="images/lvm.webp" alt="Local Visual Microphones sound extraction from video" class="pub-thumb">
+                        </button>
+                        <div class="pub-body">
+                            <div class="pub-top">
+                                <span class="badge">BMVC 2017</span>
+                            </div>
+                            <h3>Local Visual Microphones: Improved Sound Extraction from Silent Video</h3>
+                            <p class="pub-authors"><strong>Amin Shabani</strong>, Laleh Samadfam, Mohammad Amin Sadeghi</p>
+                            <p class="pub-tldr">Recovers sound from silent video by aggregating local vibration patterns across the image,
+                                improving audio quality, estimating sound direction from inter-location delays, and running two to
+                                three orders of magnitude faster than prior work.
+                            </p>
+                            <div class="pub-links">
+                                <a href="https://arxiv.org/pdf/1801.09436.pdf" target="_blank"
+                                    rel="noopener noreferrer">PDF</a>
+                                <a href="https://www.youtube.com/watch?v=ZX0NSlHDWV4" target="_blank"
+                                    rel="noopener noreferrer">Video</a>
+                            </div>
+                            <details class="pub-abstract">
+                                <summary>Abstract</summary>
+                                <p>Sound waves cause small vibrations in nearby objects. A few techniques exist in
+                                    the literature that can extract sound from video. In this paper we study local
+                                    vibration patterns at different image locations. We show that different
+                                    locations in the image vibrate differently. We carefully aggregate local
+                                    vibrations and produce a sound quality that improves state-of-the-art. We show
+                                    that local vibrations could have a time delay because sound waves take time to
+                                    travel through the air. We use this phenomenon to estimate sound direction. We
+                                    also present a novel algorithm that speeds up sound extraction by two to three
+                                    orders of magnitude and reaches real-time performance in a 20KHz video.</p>
                             </details>
                         </div>
                     </article>
@@ -1562,7 +1560,8 @@
                     <div class="service-row">
                         <dt>Invited talks</dt>
                         <dd>
-                            <strong>Upper Bound 2026</strong> (Amii), Edmonton — May 2026<br>
+                            <strong>Upper Bound 2026</strong> (Amii), Edmonton — "Structured Information Retrieval and
+                            Summarization in the Era of LLM", May 2026<br>
                             <strong>Samsung AI Center</strong>, Toronto — diffusion models for layout generation,
                             Jan 2024<br>
                             <strong>IPM</strong>, Institute for Research in Fundamental Sciences, Tehran — 5-cycle
